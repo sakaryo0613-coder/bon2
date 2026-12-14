@@ -6,6 +6,8 @@
 > - 実行方式: Gmail コネクタを持つ Claude Code セッションに毎朝メッセージが届き、そのセッションが収集・送信する（新規セッション方式ではコネクタを渡せないため）。
 > - ネットワーク: Default 環境の許可ホストに `hn.algolia.com` `news.ycombinator.com` `zenn.dev` `qiita.com` `b.hatena.ne.jp` `api.ossinsight.io` `api.fxtwitter.com` を追加済み。`reddit.com` と `x.com` は環境側で許可できないため、WebSearch と fxtwitter API で代替している。
 > - プロンプトを変えたいときは、このファイルを直したうえでスケジュールタスクのプロンプトも更新する。
+> - 状態（2026-12-14 時点）: 2026-12-03 以降は**停止中**（スケジュールの設定は残っている）。
+> - 再開するとき: 作業ブランチでは `.claude/settings.json` の `permissions.allow` に `mcp__Gmail__search_threads` `mcp__Gmail__get_thread` `mcp__Gmail__send_message` `WebSearch` `WebFetch` を入れて、確認なしで動くようにしていた。main に統合したときは、停止中にメール送信を確認なしで許可しておく必要はないので、この設定は入れていない。再開する前に戻すこと。
 
 ---
 
